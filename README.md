@@ -11,6 +11,15 @@ Deze app is een Progressive Web App (PWA). Je kunt hem installeeren op je mobiel
 
 Na installatie werkt de app ook offline.
 
+## Instellingen
+
+Tik op het tandwiel linksboven om het settings-paneel te openen:
+
+- **Poetstijd**: stel de timer in met de grote slider (1–5 minuten, in stappen van 30 seconden)
+- **Thema**: kies uit Standaard (blauw), Jungle (groen), Disco (paars/roze met kleuranimatie) en Lava (oranje/rood)
+
+Je keuzes worden bewaard en blijven behouden na het sluiten van de app. Een gewijzigde poetstijd gaat in bij een nieuwe poetsbeurt.
+
 ## Lokaal draaien
 
 Geen build-stap nodig. Open `index.html` in een browser, of serveer de map:

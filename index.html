@@ -14,13 +14,21 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <title>Tanden Poetsen</title>
 <style>
+  :root {
+    --bg-page: #0a1f55;
+    --stage-bg: radial-gradient(circle at 50% 90%, #3aa3d3 0%, #2b7fb8 32%, #16438f 62%, #0a1f55 100%);
+    --accent: #8be9fd;
+    --accent-soft: rgba(139,233,253,0.16);
+    --card-glow: rgba(139,233,253,0.12);
+    --dot: #bdeeff;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #0a1f55; }
+  html, body { margin: 0; padding: 0; background: var(--bg-page); }
   .stage {
     min-height: 100vh; width: 100%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; overflow: hidden;
-    background: radial-gradient(circle at 50% 90%, #3aa3d3 0%, #2b7fb8 32%, #16438f 62%, #0a1f55 100%);
+    background: var(--stage-bg);
     font-family: system-ui, -apple-system, sans-serif;
     -webkit-user-select: none; user-select: none;
   }
@@ -31,7 +39,7 @@
     transform: translateX(-50%);
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 0 24px rgba(139,233,253,0.12);
+    box-shadow: 0 0 24px var(--card-glow);
     overflow: visible;
   }
   .timer { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 4px; margin-bottom: 32px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -43,7 +51,7 @@
   /* background shapes */
   .bglayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .blob { position: absolute; border-radius: 50%; filter: blur(6px); animation: blobRise linear infinite; }
-  .dot { position: absolute; border-radius: 50%; background: #bdeeff; top: 102%; animation: dotRise linear infinite; }
+  .dot { position: absolute; border-radius: 50%; background: var(--dot); top: 102%; animation: dotRise linear infinite; }
   /* confetti */
   .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
   .conf { position: absolute; top: -20px; border-radius: 2px; animation: confettiFall linear infinite; }
@@ -78,6 +86,65 @@
     0% { transform: translate(0, 0); }
     100% { transform: translate(18px, -108vh); }
   }
+  /* settings */
+  .settings-btn {
+    position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 12px; z-index: 40;
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.1s;
+  }
+  .settings-btn:active { transform: scale(0.9); }
+  .settings-btn svg { width: 28px; height: 28px; fill: #fff; }
+  .settings-overlay {
+    position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,0.35);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .settings-overlay.open { opacity: 1; pointer-events: auto; }
+  .settings-panel {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+    width: min(360px, 92vw);
+    padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    background: rgba(9,16,38,0.97);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transform: translateX(-105%); transition: transform 0.25s ease;
+    overflow-y: auto; color: #fff; font-family: system-ui, -apple-system, sans-serif;
+  }
+  .settings-panel.open { transform: translateX(0); }
+  .settings-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .settings-title { font-size: 22px; font-weight: 700; }
+  .settings-close {
+    width: 44px; height: 44px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.10); color: #fff; font-size: 26px; line-height: 1;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .settings-section { margin-bottom: 28px; }
+  .settings-label { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; margin-bottom: 8px; }
+  .time-value { font-size: 42px; font-weight: 800; text-align: center; color: var(--accent); font-variant-numeric: tabular-nums; margin: 4px 0 8px; }
+  .time-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; background: transparent; cursor: pointer; margin: 0; }
+  .time-slider::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: rgba(255,255,255,0.18); }
+  .time-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent); border: 3px solid #fff; margin-top: -14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.45);
+  }
+  .time-slider::-moz-range-track { height: 14px; border-radius: 7px; background: rgba(255,255,255,0.18); }
+  .time-slider::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.45); }
+  .slider-marks { display: flex; justify-content: space-between; font-size: 14px; opacity: 0.6; margin-top: 2px; }
+  .time-hint { font-size: 14px; opacity: 0.75; margin-top: 10px; min-height: 18px; }
+  .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .theme-btn {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border-radius: 16px; border: 2px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06); color: #fff;
+    font-size: 17px; font-weight: 600; font-family: inherit;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; text-align: left;
+  }
+  .theme-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.13); }
+  .theme-swatch { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.35); }
+  .theme-disco .bglayer { animation: discoHue 14s linear infinite; }
+  @keyframes discoHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -99,10 +166,143 @@
     </div>
   </div>
 </div>
+<button class="settings-btn" id="settingsBtn" aria-label="Instellingen">
+  <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98L14.5 2.42C14.47 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42L9.13 5.07c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.08-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+</button>
+<div class="settings-overlay" id="settingsOverlay"></div>
+<div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Instellingen">
+  <div class="settings-header">
+    <span class="settings-title">Instellingen</span>
+    <button class="settings-close" id="settingsClose" aria-label="Sluiten">×</button>
+  </div>
+  <div class="settings-section">
+    <div class="settings-label">Poetstijd</div>
+    <div class="time-value" id="timeValue">2 min</div>
+    <input type="range" class="time-slider" id="timeSlider" min="1" max="5" step="0.5" value="2" aria-label="Poetstijd in minuten" />
+    <div class="slider-marks"><span>1 min</span><span>5 min</span></div>
+    <div class="time-hint" id="timeHint"></div>
+  </div>
+  <div class="settings-section">
+    <div class="settings-label">Thema</div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </div>
+</div>
 <script>
 "use strict";
 /* ---------- config ---------- */
-var TOTAL_MS = 120000;
+/* ---------- settings & themes ---------- */
+var SETTINGS_KEY = "tandenpoetsen-settings";
+var THEMES = {
+  standaard: {
+    label: "Standaard",
+    bgPage: "#0a1f55",
+    stageBg: "radial-gradient(circle at 50% 90%, #3aa3d3 0%, #2b7fb8 32%, #16438f 62%, #0a1f55 100%)",
+    accent: "#8be9fd",
+    accentSoft: "rgba(139,233,253,0.16)",
+    accentGlow: "rgba(139,233,253,0.8)",
+    cardGlow: "rgba(139,233,253,0.12)",
+    dot: "#bdeeff",
+    toothDirty: [122, 168, 238],
+    toothCleanStroke: "#bfe3ff",
+    themeColor: "#2b7fb8",
+    swatch: "linear-gradient(135deg, #3aa3d3, #0a1f55)",
+    blobs: [
+      { size: 480, left: "-8%", color: "rgba(139,233,253,0.32)", dur: 24 },
+      { size: 380, left: "62%", color: "rgba(255,255,255,0.22)", dur: 19 },
+      { size: 520, left: "45%", color: "rgba(120,200,255,0.28)", dur: 28 },
+      { size: 320, left: "8%", color: "rgba(255,255,255,0.20)", dur: 16 },
+      { size: 260, left: "40%", color: "rgba(139,233,253,0.24)", dur: 13 }
+    ],
+    confetti: ["#8be9fd", "#ffffff", "#a6e3a1", "#cba6f7", "#ff8fa3", "#eafcff"]
+  },
+  jungle: {
+    label: "Jungle",
+    bgPage: "#06281a",
+    stageBg: "radial-gradient(circle at 50% 90%, #2fa36b 0%, #1f7a4d 32%, #0f5c38 62%, #06281a 100%)",
+    accent: "#8bf0b0",
+    accentSoft: "rgba(139,240,176,0.16)",
+    accentGlow: "rgba(139,240,176,0.8)",
+    cardGlow: "rgba(139,240,176,0.12)",
+    dot: "#d4ffe4",
+    toothDirty: [134, 206, 168],
+    toothCleanStroke: "#c8f5da",
+    themeColor: "#1f7a4d",
+    swatch: "linear-gradient(135deg, #2fa36b, #06281a)",
+    blobs: [
+      { size: 480, left: "-8%", color: "rgba(139,240,176,0.30)", dur: 24 },
+      { size: 380, left: "62%", color: "rgba(255,255,255,0.16)", dur: 19 },
+      { size: 520, left: "45%", color: "rgba(80,200,130,0.28)", dur: 28 },
+      { size: 320, left: "8%", color: "rgba(212,255,228,0.18)", dur: 16 },
+      { size: 260, left: "40%", color: "rgba(139,240,176,0.22)", dur: 13 }
+    ],
+    confetti: ["#8bf0b0", "#ffffff", "#d4ffe4", "#4dc98a", "#ffe98a", "#eafff2"]
+  },
+  disco: {
+    label: "Disco",
+    bgPage: "#1d0a3d",
+    stageBg: "radial-gradient(circle at 50% 90%, #b47cff 0%, #7b2ff7 32%, #4a1a9e 62%, #1d0a3d 100%)",
+    accent: "#ff8ae2",
+    accentSoft: "rgba(255,138,226,0.16)",
+    accentGlow: "rgba(255,138,226,0.8)",
+    cardGlow: "rgba(255,138,226,0.14)",
+    dot: "#ffd6f5",
+    toothDirty: [206, 162, 235],
+    toothCleanStroke: "#f0d4ff",
+    themeColor: "#7b2ff7",
+    swatch: "linear-gradient(135deg, #b47cff, #ff8ae2)",
+    blobs: [
+      { size: 480, left: "-8%", color: "rgba(255,138,226,0.32)", dur: 24 },
+      { size: 380, left: "62%", color: "rgba(180,124,255,0.28)", dur: 19 },
+      { size: 520, left: "45%", color: "rgba(120,200,255,0.24)", dur: 28 },
+      { size: 320, left: "8%", color: "rgba(255,230,109,0.20)", dur: 16 },
+      { size: 260, left: "40%", color: "rgba(255,138,226,0.24)", dur: 13 }
+    ],
+    confetti: ["#ff8ae2", "#b47cff", "#78c8ff", "#ffffff", "#ffe66d", "#ff5fa2"]
+  },
+  lava: {
+    label: "Lava",
+    bgPage: "#2a0d06",
+    stageBg: "radial-gradient(circle at 50% 90%, #ff7b39 0%, #d94a1f 32%, #8f2a12 62%, #2a0d06 100%)",
+    accent: "#ffab3d",
+    accentSoft: "rgba(255,171,61,0.18)",
+    accentGlow: "rgba(255,171,61,0.8)",
+    cardGlow: "rgba(255,171,61,0.14)",
+    dot: "#ffd9b3",
+    toothDirty: [235, 176, 132],
+    toothCleanStroke: "#ffdfc2",
+    themeColor: "#d94a1f",
+    swatch: "linear-gradient(135deg, #ff7b39, #8f2a12)",
+    blobs: [
+      { size: 480, left: "-8%", color: "rgba(255,171,61,0.32)", dur: 24 },
+      { size: 380, left: "62%", color: "rgba(255,90,60,0.26)", dur: 19 },
+      { size: 520, left: "45%", color: "rgba(255,200,120,0.24)", dur: 28 },
+      { size: 320, left: "8%", color: "rgba(255,255,255,0.12)", dur: 16 },
+      { size: 260, left: "40%", color: "rgba(255,120,50,0.26)", dur: 13 }
+    ],
+    confetti: ["#ffab3d", "#ff5a3c", "#ffd98a", "#ffffff", "#ff8a5c", "#ffe9d6"]
+  }
+};
+var settings = { minutes: 2, theme: "standaard" };
+try {
+  var savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+  if (savedSettings) {
+    if (typeof savedSettings.minutes === "number" && savedSettings.minutes >= 1 && savedSettings.minutes <= 5) settings.minutes = savedSettings.minutes;
+    if (typeof savedSettings.theme === "string" && THEMES[savedSettings.theme]) settings.theme = savedSettings.theme;
+  }
+} catch (e) {}
+var totalMs = settings.minutes * 60000;
+var sessionTotalMs = totalMs;
+var currentTheme = settings.theme;
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+}
+function formatDigits(ms) {
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function formatMinutes(m) {
+  return (m % 1 === 0 ? String(m) : m.toFixed(1).replace(".", ",")) + " min";
+}
 var ZONES = 6;
 var TEETH_PER_ARCH = 14;
 
@@ -264,15 +464,10 @@ function toothSVG(t) {
 })();
 
 /* background shapes */
-(function buildBackground() {
+function buildBackground() {
   var layer = document.getElementById("bglayer");
-  var blobs = [
-    { size: 480, left: "-8%", color: "rgba(139,233,253,0.32)", dur: 24 },
-    { size: 380, left: "62%", color: "rgba(255,255,255,0.22)", dur: 19 },
-    { size: 520, left: "45%", color: "rgba(120,200,255,0.28)", dur: 28 },
-    { size: 320, left: "8%", color: "rgba(255,255,255,0.20)", dur: 16 },
-    { size: 260, left: "40%", color: "rgba(139,233,253,0.24)", dur: 13 },
-  ];
+  layer.innerHTML = "";
+  var blobs = THEMES[currentTheme].blobs;
   blobs.forEach(function (b, i) {
     var el = document.createElement("div");
     el.className = "blob";
@@ -295,12 +490,13 @@ function toothSVG(t) {
     d.style.animationDelay = (-Math.random() * 20) + "s";
     layer.appendChild(d);
   }
-})();
+}
+buildBackground();
 
 function buildConfetti() {
   var c = document.createElement("div");
   c.className = "confetti";
-  var colors = ["#8be9fd", "#ffffff", "#a6e3a1", "#cba6f7", "#ff8fa3", "#eafcff"];
+  var colors = THEMES[currentTheme].confetti;
   for (var i = 0; i < 110; i++) {
     var p = document.createElement("div");
     p.className = "conf";
@@ -343,10 +539,11 @@ function updateTeeth(p, done) {
     var star = mouth.querySelector(".ts-" + t.key);
     var party = mouth.querySelector(".ps-" + t.key);
     var fill;
+    var dirty = THEMES[currentTheme].toothDirty;
     if (w >= 1) fill = "#ffffff";
-    else fill = "rgb(" + Math.round(122 + w * 133) + "," + Math.round(168 + w * 87) + "," + Math.round(238 + w * 17) + ")";
+    else fill = "rgb(" + Math.round(dirty[0] + w * (255 - dirty[0])) + "," + Math.round(dirty[1] + w * (255 - dirty[1])) + "," + Math.round(dirty[2] + w * (255 - dirty[2])) + ")";
     path.setAttribute("fill", fill);
-    path.setAttribute("stroke", w >= 0.99 ? "#bfe3ff" : "rgba(255,255,255,0.35)");
+    path.setAttribute("stroke", w >= 0.99 ? THEMES[currentTheme].toothCleanStroke : "rgba(255,255,255,0.35)");
     path.style.filter = w >= 1 ? "drop-shadow(0 0 5px rgba(255,255,255,0.85))" : "none";
     path.style.animation = done ? "toothSparkle 1s ease-in-out infinite" : "none";
     star.style.display = w >= 1 && !done ? "" : "none";
@@ -355,6 +552,7 @@ function updateTeeth(p, done) {
 }
 
 function panelHTML(cur, surface) {
+  var theme = THEMES[currentTheme];
   var molar = cur.type === "molar";
   var shape = molar ? SHAPES.molar : FRONT_SIDE;
   var s = molar ? 1.2 : 1.4;
@@ -375,13 +573,13 @@ function panelHTML(cur, surface) {
   var rects = bands.map(function (b, i) {
     var act = i === surface;
     return '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="' + b.rx + '"'
-      + ' fill="' + (act ? "#8be9fd" : "rgba(255,255,255,0.12)") + '"'
-      + (act ? ' style="filter:drop-shadow(0 0 4px #8be9fd);animation:bandPulse 1.1s ease-in-out infinite"' : "")
+      + ' fill="' + (act ? theme.accent : "rgba(255,255,255,0.12)") + '"'
+      + (act ? ' style="filter:drop-shadow(0 0 4px ' + theme.accent + ');animation:bandPulse 1.1s ease-in-out infinite"' : "")
       + "/>";
   }).join("");
   return '<svg width="96" height="76" viewBox="0 0 96 76" style="overflow:visible">'
     + '<g transform="' + tr + '">'
-    + '<path d="' + shape.d + '" fill="#ffffff" stroke="#bfe3ff" stroke-width="1"/>'
+    + '<path d="' + shape.d + '" fill="#ffffff" stroke="' + theme.toothCleanStroke + '" stroke-width="1"/>'
     + rects
     + "</g></svg>";
 }
@@ -420,10 +618,10 @@ function setPhase(next) {
 function tick(ts) {
   var dt = ts - lastTs;
   lastTs = ts;
-  elapsedMs = Math.min(TOTAL_MS, elapsedMs + dt);
-  var p = Math.min(1, elapsedMs / TOTAL_MS);
+  elapsedMs = Math.min(sessionTotalMs, elapsedMs + dt);
+  var p = Math.min(1, elapsedMs / sessionTotalMs);
   var u = Math.max(0, p * 2 - 0.04); // circle lags slightly: it is exactly on a tooth the moment that tooth turns fully white
-  var secondsLeft = Math.max(0, Math.ceil((TOTAL_MS - elapsedMs) / 1000));
+  var secondsLeft = Math.max(0, Math.ceil((sessionTotalMs - elapsedMs) / 1000));
   var zone = Math.min(ZONES - 1, Math.floor(p * ZONES));
 
   if (zoneRef !== zone) {
@@ -472,36 +670,154 @@ function tick(ts) {
     circMark.setAttribute("d", arcD);
   }
 
-  if (elapsedMs >= TOTAL_MS) { setPhase("done"); return; }
+  if (elapsedMs >= sessionTotalMs) { setPhase("done"); return; }
   if (phase === "running") rafId = requestAnimationFrame(tick);
 }
 
+function startRunning() {
+  phase = "running";
+  timerEl.setAttribute("aria-label", "pauze");
+  icon.innerHTML = iconHTML("running");
+  zoneRef = -1;
+  lastTs = performance.now();
+  rafId = requestAnimationFrame(tick);
+}
+
+function resetSession() {
+  var old = document.querySelectorAll(".confetti");
+  for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  elapsedMs = 0;
+  sessionTotalMs = totalMs;
+  panelState = "";
+  panelrow.innerHTML = "";
+  circGroup.style.display = "none";
+  connector.style.display = "none";
+  phase = "idle";
+  timerEl.setAttribute("aria-label", "start");
+  icon.innerHTML = iconHTML("idle");
+  digits.textContent = formatDigits(totalMs);
+  ringfg.setAttribute("stroke-dashoffset", "0");
+  updateTeeth(0, false);
+}
+
 timerEl.addEventListener("click", function () {
-  if (phase === "idle" || phase === "paused") {
-    phase = "running";
-    icon.innerHTML = iconHTML("running");
-    zoneRef = -1;
-    lastTs = performance.now();
-    rafId = requestAnimationFrame(tick);
+  if (phase === "idle") {
+    sessionTotalMs = totalMs;
+    startRunning();
+  } else if (phase === "paused") {
+    startRunning();
   } else if (phase === "running") {
     phase = "paused";
     cancelAnimationFrame(rafId);
+    timerEl.setAttribute("aria-label", "start");
     icon.innerHTML = iconHTML("paused");
   } else if (phase === "done") {
-    var old = document.querySelectorAll(".confetti");
-    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
-    elapsedMs = 0;
-    panelState = "";
-    setPhase("running");
-    zoneRef = -1;
-    lastTs = performance.now();
-    rafId = requestAnimationFrame(tick);
+    resetSession();
+    startRunning();
   }
 });
 
-digits.textContent = "2:00";
+/* ---------- settings UI ---------- */
+var stageEl = document.getElementById("stage");
+var settingsBtn = document.getElementById("settingsBtn");
+var settingsPanel = document.getElementById("settingsPanel");
+var settingsOverlay = document.getElementById("settingsOverlay");
+var settingsClose = document.getElementById("settingsClose");
+var timeSlider = document.getElementById("timeSlider");
+var timeValueEl = document.getElementById("timeValue");
+var timeHintEl = document.getElementById("timeHint");
+var themeGrid = document.getElementById("themeGrid");
+
+function refreshPanel() {
+  if (phase !== "running" && phase !== "paused") return;
+  var p = Math.min(1, elapsedMs / sessionTotalMs);
+  var circ = circleAt(Math.max(0, p * 2 - 0.04));
+  var ct = currentToothAt(p);
+  panelState = ct.tooth.key + ":" + ct.surface;
+  panelrow.innerHTML = '<div class="toothcard" style="left:' + ((circ.x / W) * 100) + '%">' + panelHTML(ct.tooth, ct.surface) + "</div>";
+}
+
+function applyTheme(name, persist) {
+  if (!THEMES[name]) name = "standaard";
+  currentTheme = name;
+  var t = THEMES[name];
+  var root = document.documentElement;
+  root.style.setProperty("--bg-page", t.bgPage);
+  root.style.setProperty("--stage-bg", t.stageBg);
+  root.style.setProperty("--accent", t.accent);
+  root.style.setProperty("--accent-soft", t.accentSoft);
+  root.style.setProperty("--card-glow", t.cardGlow);
+  root.style.setProperty("--dot", t.dot);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", t.themeColor);
+  stageEl.className = "stage theme-" + name;
+  ringfg.setAttribute("stroke", t.accent);
+  ringfg.style.filter = "drop-shadow(0 0 6px " + t.accentGlow + ")";
+  circMain.setAttribute("fill", t.accentSoft);
+  circMain.setAttribute("stroke", t.accent);
+  circMarkBg.setAttribute("stroke", t.bgPage);
+  connector.setAttribute("stroke", t.accent);
+  buildBackground();
+  updateTeeth(phase === "done" ? 1 : Math.min(1, elapsedMs / sessionTotalMs), phase === "done");
+  refreshPanel();
+  updateThemeButtons();
+  if (persist) { settings.theme = name; saveSettings(); }
+}
+
+function buildThemeButtons() {
+  Object.keys(THEMES).forEach(function (key) {
+    var t = THEMES[key];
+    var btn = document.createElement("button");
+    btn.className = "theme-btn";
+    btn.setAttribute("data-theme", key);
+    btn.innerHTML = '<span class="theme-swatch" style="background:' + t.swatch + '"></span><span>' + t.label + "</span>";
+    btn.addEventListener("click", function () { applyTheme(key, true); });
+    themeGrid.appendChild(btn);
+  });
+}
+
+function updateThemeButtons() {
+  var btns = themeGrid.querySelectorAll(".theme-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-theme") === currentTheme);
+  }
+}
+
+function updateTimeHint() {
+  timeHintEl.textContent = (phase === "running" || phase === "paused") ? "Nieuwe tijd geldt vanaf de volgende poetsbeurt." : "";
+}
+
+function openSettings() {
+  updateTimeHint();
+  settingsPanel.classList.add("open");
+  settingsOverlay.classList.add("open");
+}
+
+function closeSettings() {
+  settingsPanel.classList.remove("open");
+  settingsOverlay.classList.remove("open");
+}
+
+settingsBtn.addEventListener("click", openSettings);
+settingsClose.addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", closeSettings);
+
+timeSlider.addEventListener("input", function () {
+  var m = parseFloat(timeSlider.value);
+  settings.minutes = m;
+  totalMs = m * 60000;
+  timeValueEl.textContent = formatMinutes(m);
+  saveSettings();
+  if (phase === "idle" || phase === "done") resetSession();
+  updateTimeHint();
+});
+
+buildThemeButtons();
+timeSlider.value = String(settings.minutes);
+timeValueEl.textContent = formatMinutes(settings.minutes);
+digits.textContent = formatDigits(totalMs);
 icon.innerHTML = iconHTML("idle");
-updateTeeth(0, false);
+applyTheme(settings.theme, false);
 </script>
 <script>
 if ('serviceWorker' in navigator) {
