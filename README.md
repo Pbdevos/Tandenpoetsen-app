@@ -4,7 +4,7 @@ Een vriendelijke tandenpoets-app voor kinderen op tablet of mobiel. Poets 2 minu
 
 ## PWA
 
-Deze app is een Progressive Web App (PWA). Je kunt hem installeeren op je mobiel of tablet:
+Deze app is een Progressive Web App (PWA). Je kunt hem installeren op je mobiel of tablet:
 
 - **Android (Chrome)**: Open de URL, tik op het menu (⋮) → "App installeren" of "Toevoegen aan startscherm"
 - **iOS (Safari)**: Open de URL, tik op delen → "Zet op beginscherm"
