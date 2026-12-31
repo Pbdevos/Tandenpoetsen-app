@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tandenpoetsen-v4';
+const CACHE_NAME = 'tandenpoetsen-v5';
 const ASSETS = [
   './',
   './index.html',
