@@ -16,7 +16,7 @@ Na installatie werkt de app ook offline.
 Tik op het tandwiel linksboven om het settings-paneel te openen:
 
 - **Poetstijd**: stel de timer in met de grote slider (1–5 minuten, in stappen van 30 seconden)
-- **Thema**: kies uit Standaard (blauw), Jungle (groen), Disco (paars/roze met kleuranimatie) en Lava (oranje/rood)
+- **Thema**: kies uit Standaard (blauw), Jungle (vliegende blaadjes, vuurvliegjes en zwaaiend gras), Disco (neonringen, lichtbundels, sterren, een discobol en een equalizer) en Lava (stijgende lavablobs, vonken en gloeiende scheuren). De drie laatste thema’s hebben extra beweging; Standaard blijft rustig.
 
 Je keuzes worden bewaard en blijven behouden na het sluiten van de app. Een gewijzigde poetstijd gaat in bij een nieuwe poetsbeurt.
 
