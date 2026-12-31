@@ -1090,7 +1090,7 @@ function updateThemeButtons() {
 }
 
 function updateTimeHint() {
-  timeHintEl.textContent = (phase === "running" || phase === "paused") ? "Nieuwe tijd geldt vanaf de volgende poetsbeurt." : "";
+  timeHintEl.textContent = (phase === "running" || phase === "paused") ? "Wijzigen start de poetsbeurt opnieuw vanaf nul." : "";
 }
 
 function openSettings() {
@@ -1114,7 +1114,12 @@ timeSlider.addEventListener("input", function () {
   totalMs = m * 60000;
   timeValueEl.textContent = formatMinutes(m);
   saveSettings();
-  if (phase === "idle" || phase === "done") resetSession();
+  if (phase === "running" || phase === "paused") {
+    resetSession();
+    startRunning();
+  } else {
+    resetSession();
+  }
   updateTimeHint();
 });
 
